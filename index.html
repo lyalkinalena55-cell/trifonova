@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейрофизиология одиночества | Юлия Трифонова</title>
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ДИЗАЙН-СИСТЕМА (Quiet Luxury) --- */
+        :root {
+            --bg-body: #F9F9F7;
+            --bg-dark: #151515;
+            --text-main: #1F1F1F;
+            --text-light: #555555;
+            --accent: #A68B5B;
+            --white: #FFFFFF;
+            --border: #E5E5E5;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            position: relative; /* Для текстуры */
+        }
+        
+        /* GOD-TIER TOUCH: Текстура шума (Noise) */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+        /* Типографика */
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; margin: 0 0 20px 0; line-height: 1.2; }
+        p { margin: 0 0 20px 0; font-weight: 300; }
+        .accent { color: var(--accent); }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            padding: 26px 50px; 
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 12px; 
+            letter-spacing: 3px; 
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid var(--bg-dark);
+            text-align: center;
+            min-width: 280px;
+            cursor: pointer;
+        }
+        .btn:hover { background-color: var(--accent); border-color: var(--accent); color: var(--white); transform: translateY(-2px); }
+
+        .btn-sub {
+            display: block; text-align: center; font-size: 11px; color: #888; margin-top: 15px; letter-spacing: 0.5px;
+        }
+
+        /* --- HERO --- */
+        .hero { 
+            padding: 100px 0; 
+            text-align: center; 
+            min-height: 90vh; 
+            display: flex; 
+            align-items: center;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #F9F9F7 100%);
+        }
+        .pre-title { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); margin-bottom: 30px; display: block; font-weight: 600; opacity: 0; animation: fadeIn 0.8s ease-out forwards 0.2s; }
+        h1 { font-size: clamp(36px, 5vw, 52px); text-transform: uppercase; margin-bottom: 30px; color: var(--bg-dark); opacity: 0; animation: fadeIn 0.8s ease-out forwards 0.4s; }
+        .hero-subtitle { font-size: 20px; font-weight: 300; color: var(--text-light); max-width: 750px; margin: 0 auto 50px; line-height: 1.5; border-left: 2px solid var(--accent); padding-left: 20px; text-align: left; display: inline-block; opacity: 0; animation: fadeIn 0.8s ease-out forwards 0.6s; }
+        .hero-cta-wrapper { opacity: 0; animation: fadeIn 0.8s ease-out forwards 0.8s; }
+
+        .hero .btn {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-main);
+        }
+        .hero .btn:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+            border-color: var(--text-main);
+        }
+
+        /* --- PARADOX (ТЕМНЫЙ БЛОК) --- */
+        .paradox-section { padding: 120px 0; background-color: var(--bg-dark); color: var(--white); text-align: center; position: relative; }
+        .paradox-content { max-width: 750px; margin: 0 auto; }
+        .paradox-content h2 { font-size: 38px; color: var(--white); margin-bottom: 30px; }
+        .paradox-content h2 span { color: var(--accent); font-style: italic; }
+        .vertical-line { width: 1px; height: 60px; background-color: var(--accent); margin: 0 auto 40px; }
+        .paradox-text { font-size: 18px; font-weight: 300; color: #dcdcdc; margin-bottom: 30px; line-height: 1.8; }
+        .paradox-footer { margin-top: 50px; color: var(--accent); font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; }
+
+        /* --- MICRO JOBS --- */
+        .micro-jobs { padding: 100px 0; background-color: var(--white); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .card { background: var(--bg-body); padding: 40px 30px; transition: transform 0.4s ease, box-shadow 0.4s ease; position: relative; border: 1px solid transparent; }
+        
+        .card:hover { 
+            transform: translateY(-8px); 
+            background: #fff; 
+            border-color: rgba(166, 139, 91, 0.1);
+            box-shadow: 0 30px 60px -10px rgba(0,0,0,0.04); 
+        }
+        
+        .card-num { font-family: 'Playfair Display', serif; font-size: 50px; color: #E0E0E0; margin-bottom: 15px; line-height: 1; transition: color 0.3s; }
+        .card:hover .card-num { color: var(--accent); opacity: 0.3; }
+        
+        .card h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600; min-height: 40px; display: flex; align-items: center; }
+        .card p { font-size: 14px; color: var(--text-light); margin: 0; line-height: 1.7; }
+
+        /* --- SPEED BLOCK --- */
+        .speed-block { padding: 100px 0; background-color: #F0F0F0; }
+        .speed-content { display: flex; gap: 60px; align-items: center; }
+        .speed-text { flex: 1; }
+        .speed-quote { flex: 1; border-left: 10px solid var(--accent); padding-left: 40px; }
+        .quote-text { font-family: 'Playfair Display', serif; font-size: 26px; font-style: italic; color: #333; line-height: 1.4; }
+        .quote-author { display: block; margin-top: 20px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #888; }
+
+        /* --- TARGET AUDIENCE (НОВЫЙ БЛОК) --- */
+        .target-audience { padding: 100px 0; background-color: var(--white); }
+        .target-audience h2 { text-align: center; margin-bottom: 60px; font-size: 32px; }
+        .audience-list { max-width: 800px; margin: 0 auto; list-style: none; padding: 0; }
+        /* Чуть увеличил шрифт до 16px, так как убрали заголовки */
+        .audience-list li { position: relative; padding-left: 45px; margin-bottom: 40px; font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--text-main); }
+        .audience-list li::before { content: "✦"; position: absolute; left: 0; top: 2px; color: var(--accent); font-size: 22px; line-height: 1; }
+        .audience-list li strong { color: var(--text-main); font-weight: 500; display: block; margin-bottom: 8px; font-size: 18px; font-family: 'Playfair Display', serif; }
+
+        /* --- AUTHOR --- */
+        .author { padding: 100px 0; background: var(--bg-body); }
+        .author-wrapper { display: flex; gap: 60px; align-items: center; }
+        .author-img { flex: 0 0 40%; height: 500px; background-color: #ddd; background-image: url('554692584_18343740628163520_2857037910491977109_n.jpg'); background-size: cover; background-position: top center; }
+        .author-text ul { list-style: none; padding: 0; }
+        .author-text li { margin-bottom: 15px; display: flex; gap: 15px; font-size: 15px; }
+        .check-icon { color: var(--accent); font-weight: bold; }
+
+        /* --- FORM --- */
+        .form-section { padding: 100px 0; background-color: var(--bg-dark); color: var(--white); text-align: center; position: relative; }
+        .form-section h2 { color: var(--white); }
+        .form-section p { color: #aaa; }
+        .form-wrapper { max-width: 500px; margin: 50px auto 0; position: relative; z-index: 2; }
+        .form-input { width: 100%; padding: 20px; margin-bottom: 20px; border: 1px solid #333; background: #1a1a1a; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 14px; outline: none; transition: all 0.3s; }
+        .form-input:focus { border-color: var(--accent); background: #222; }
+        .form-btn { width: 100%; background-color: var(--accent); color: var(--white); padding: 22px; border: none; text-transform: uppercase; font-weight: 600; cursor: pointer; letter-spacing: 2px; transition: 0.3s; }
+        .form-btn:hover { background-color: #8E754C; }
+
+        footer { padding: 40px; text-align: center; font-size: 11px; color: #555; background-color: #111; text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 2; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .grid-3, .speed-content, .author-wrapper { flex-direction: column; }
+            .author-img { width: 100%; height: 400px; }
+            .speed-quote { border-left: 5px solid var(--accent); padding-left: 20px; margin-top: 30px; }
+            .quote-text { font-size: 20px; }
+            .audience-list li { padding-left: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шум для дороговизны -->
+    <div class="noise-overlay"></div>
+
+    <!-- 1. HERO -->
+    <header class="hero">
+        <div class="container">
+            <span class="pre-title">Юлия Трифонова | University of Deep Psychology</span>
+            <h1>Нейрофизиология одиночества<br>сильных женщин</h1>
+            <div class="hero-subtitle">
+                Закрытый аналитический разбор для женщин-лидеров, которые построили бизнес, но продолжают выбирать “убыточные отношения”.
+            </div>
+            <div class="hero-cta-wrapper">
+                <a href="#form" class="btn">Получить доступ к разбору</a>
+                <span class="btn-sub">Бесплатно. Конфиденциально. Придет в Telegram.</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. PROBLEM/PARADOX -->
+    <section class="paradox-section">
+        <div class="container paradox-content">
+            <h2>Парадокс <span>интеллекта</span></h2>
+            
+            <div class="vertical-line"></div>
+
+            <p class="paradox-text">
+                Ваш успех в бизнесе построен на логике, контроле и расчете рисков. Но в личной жизни эти же стратегии становятся барьером.
+            </p>
+            
+            <p class="paradox-text">
+                Вы либо «нанимаете» мужчин, которых нужно спасать (Инвестор), либо воюете с теми, кто равен вам по силе (Конкурент).
+            </p>
+
+            <div class="paradox-footer">
+                Ваш интеллект хочет любви, но подсознание выбирает выживание.
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. WHATS INSIDE (MICRO JOBS) -->
+    <section class="micro-jobs">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px;">
+                Что внутри видеоразбора:
+                <span style="display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; color: var(--accent); margin-top: 15px; text-transform: uppercase; letter-spacing: 2px;">
+                    Время просмотра: 15 минут
+                </span>
+            </h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-num">01</div>
+                    <h3>МЕХАНИКА «СЛЕПОЙ ЗОНЫ»</h3>
+                    <p>Нейрофизиология: почему ваш мозг физически блокирует сильных мужчин и подсвечивает только слабых.</p>
+                </div>
+                <div class="card">
+                    <div class="card-num">02</div>
+                    <h3>ОШИБКА «ИНВЕСТОРА»</h3>
+                    <p>Как перестать вкладывать ресурсы в чужой потенциал и начать строить равное партнерство.</p>
+                </div>
+                <div class="card">
+                    <div class="card-num">03</div>
+                    <h3>МЕТОД ПЕРЕПРОШИВКИ</h3>
+                    <p>Как за 8 недель сменить настройки безопасности, на изменение которых в терапии уходят годы.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#form" class="btn">Получить видео и сменить настройки</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. SPEED BLOCK -->
+    <section class="speed-block">
+        <div class="container speed-content">
+            <div class="speed-text">
+                <h2>Почему знания не помогают?</h2>
+                <p style="margin-bottom: 20px;">
+                    Ваш интеллект — это мощная защита. Он блокирует любые изменения, чтобы сохранить привычную стабильность.
+                </p>
+                <p>
+                    Классическая психология пытается «договориться» с этой защитой годами. Мы же обходим её и меняем настройки напрямую в <strong>«инженерном меню»</strong> психики.
+                </p>
+            </div>
+            <div class="speed-quote">
+                <div class="quote-text">
+                    «Мы не можем позволить себе 5 лет обсуждать папу, пока жизнь проходит мимо. Людям нашего темпа нужны другие скорости изменений.»
+                </div>
+                <span class="quote-author">Юлия Трифонова</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TARGET AUDIENCE (НОВЫЙ БЛОК) -->
+    <section class="target-audience">
+        <div class="container">
+            <h2>Этот разбор для вас, если:</h2>
+            <ul class="audience-list">
+                <li>
+                    <strong>Вы — инвестор в отношения</strong>
+                    В бизнесе вы — стратег, который легко управляет процессами. Но в личной жизни почему-то раз за разом выбираете мужчин, которых приходится спасать, мотивировать или дотягивать до своего уровня.
+                </li>
+                <li>
+                    <strong>Вы конкурируете с равными партнерами</strong>
+                    Вам откровенно скучно со слабыми партнерами. Но как только на горизонте появляется статусный мужчина, вы автоматически начинаете с ним конкурировать или проводить аудит вместо флирта.
+                </li>
+                <li>
+                    <strong>Вы боитесь довериться сильному мужчине</strong>
+                    Вы искренне мечтаете выключить контроль и просто побыть слабой рядом с надежным человеком. Но ваш мозг буквально не дает вам расслабиться и довериться.
+                </li>
+                <li>
+                    <strong>Тотальное одиночество за пределами офиса</strong>
+                    Внешне у вас идеальная картинка успешной жизни. Но возвращаясь домой после побед и сделок, вы понимаете, что этот масштаб пока не с кем разделить по-настоящему.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 6. AUTHOR -->
+    <section class="author">
+        <div class="container author-wrapper">
+            <div class="author-img"></div>
+            <div class="author-text">
+                <span class="pre-title">Об авторе</span>
+                <h2>Юлия Трифонова</h2>
+                <p>Я пришла в психологию из системного бизнеса. Я понимаю ваше мышление изнутри и знаю, почему классическая психология часто оказывается бессильна перед защитами вашего интеллекта.</p>
+                <ul>
+                    <li><span class="check-icon">✓</span> Психоаналитик и гипнотерапевт с 18-летним опытом.</li>
+                    <li><span class="check-icon">✓</span> Устраняю блоки в подсознании, которые не видит и защищает ваша логика.</li>
+                    <li><span class="check-icon">✓</span> Помогаю женщинам-лидерам вывести равных мужчин из «слепой зоны» и построить отношения без конкуренции за власть.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FORM -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <h2>Начните с просмотра видеоразбора</h2>
+            <p>Заполните форму, чтобы получить доступ к видео и понять, как работает алгоритм вашего подсознания.</p>
+            
+            <div class="form-wrapper">
+                <form id="mainForm" onsubmit="handleFormSubmit(event)"> 
+                    <input type="text" class="form-input" placeholder="Ваше Имя" required>
+                    <input type="email" class="form-input" placeholder="Email" required>
+                    <input type="tel" class="form-input" placeholder="Телефон" required>
+                    <input type="text" class="form-input" placeholder="Ник в Telegram (@username)" required>
+                    <!-- Скрытое поле, чтобы понимать источник лида -->
+                    <input type="hidden" name="source" value="landing_video_optin">
+                    
+                    <button type="submit" class="form-btn">Получить видео в Telegram</button>
+                    
+                    <!-- Чекбокс согласия -->
+                    <div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; text-align: left;">
+                        <input type="checkbox" id="policy" name="policy" required style="width: 16px; height: 16px; margin-top: 2px; cursor: pointer; flex-shrink: 0;">
+                        <label for="policy" style="font-size: 11px; color: #aaa; line-height: 1.4; cursor: pointer;">
+                            Я даю согласие на обработку персональных данных и соглашаюсь с <a href="#" style="color: #fff; text-decoration: underline;">политикой конфиденциальности</a>.
+                        </label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Юлия Трифонова. University of Deep Psychology. Конфиденциально.</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-btn');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'ОТПРАВКА...';
+            btn.style.opacity = '0.7';
+            
+            // Имитация отправки данных
+            setTimeout(() => {
+                // В реальном проекте здесь будет редирект на бота или страницу "Спасибо"
+                // Например: window.location.href = 'https://t.me/your_bot?start=video_bonus';
+                window.location.href = 'https://t.me/example_bot'; 
+                
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                e.target.reset(); 
+            }, 1000); 
+        }
+    </script>
+
+</body>
+</html>
